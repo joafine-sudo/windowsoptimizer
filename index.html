@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FC Optimizer — Windows tweaker · BETA</title>
+  <!-- Fonts & icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-dark: #0b0e14;
+      --bg-card: #12161f;
+      --bg-card-hover: #1a1f2b;
+      --border-subtle: #2a2f3a;
+      --text-primary: #eef2f6;
+      --text-secondary: #9aa4b8;
+      --accent: #7c5cff;
+      --accent-soft: #9b7cff;
+      --accent-glow: rgba(124, 92, 255, 0.25);
+      --badge-risk: #ff5e5e;
+      --badge-restart: #f5b342;
+      --badge-beta: #f97316;
+      --success: #3ddc97;
+      --font: 'Inter', system-ui, -apple-system, sans-serif;
+      --shadow-card: 0 12px 28px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.03);
+      --transition: 0.25s cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-primary);
+      font-family: var(--font);
+      line-height: 1.6;
+      padding: 2rem 1.5rem 4rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      background-image: radial-gradient(circle at 20% 10%, rgba(124, 92, 255, 0.08) 0%, transparent 40%),
+                        radial-gradient(circle at 90% 70%, rgba(61, 220, 151, 0.04) 0%, transparent 40%);
+    }
+
+    .container {
+      max-width: 1280px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    /* --- HEADER / TITLE --- */
+    .hero {
+      text-align: center;
+      position: relative;
+    }
+
+    h1 {
+      font-size: clamp(3rem, 8vw, 5rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, #ffffff 0%, #b6a9ff 80%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+      display: inline-block;
+      padding: 0 0.5rem;
+      text-shadow: 0 0 40px rgba(124, 92, 255, 0.3);
+    }
+
+    .subhead {
+      font-size: 1.2rem;
+      color: var(--text-secondary);
+      max-width: 700px;
+      margin: 0.75rem auto 1.5rem;
+      font-weight: 400;
+    }
+
+    .subhead strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* --- BADGES (shields.io style) --- */
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      justify-content: center;
+      margin: 1.5rem 0 1rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #1e2530;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: #ced6e4;
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+      transition: var(--transition);
+    }
+
+    .badge i {
+      font-size: 0.9rem;
+      color: var(--accent-soft);
+    }
+
+    .badge.beta { border-color: var(--badge-beta); color: #ffb86b; }
+    .badge.beta i { color: var(--badge-beta); }
+    .badge.win { border-color: #0078D4; color: #7ab8ff; }
+    .badge.win i { color: #0078D4; }
+    .badge.dotnet { border-color: #512BD4; color: #b8a0ff; }
+    .badge.dotnet i { color: #aa8cff; }
+    .badge.wpf { border-color: #7C5CFF; color: #c7b9ff; }
+    .badge.wpf i { color: #7C5CFF; }
+    .badge.lang { border-color: #3DDC97; color: #8effcf; }
+    .badge.lang i { color: #3DDC97; }
+
+    /* --- BUTTONS & LINKS --- */
+    .link-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 0.75rem 1.5rem;
+      margin: 1.75rem 0 0.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 60px;
+      padding: 0.75rem 1.8rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      text-decoration: none;
+      transition: var(--transition);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      cursor: pointer;
+      letter-spacing: 0.01em;
+    }
+
+    .btn i {
+      font-size: 1.1rem;
+      color: var(--accent-soft);
+      transition: var(--transition);
+    }
+
+    .btn:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--accent);
+      transform: translateY(-3px);
+      box-shadow: 0 14px 24px -8px var(--accent-glow), 0 0 0 1px var(--accent);
+    }
+
+    .btn:hover i {
+      color: var(--accent);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: transparent;
+      color: white;
+      box-shadow: 0 8px 20px -6px var(--accent);
+    }
+
+    .btn-primary i {
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #8e72ff;
+      box-shadow: 0 16px 28px -8px var(--accent);
+      border-color: transparent;
+    }
+
+    /* --- WARNING CARD --- */
+    .warning-card {
+      background: rgba(255, 94, 94, 0.06);
+      border: 1px solid rgba(255, 94, 94, 0.4);
+      border-left: 6px solid var(--badge-risk);
+      border-radius: 18px;
+      padding: 1.5rem 1.8rem;
+      display: flex;
+      gap: 1.2rem;
+      align-items: flex-start;
+      margin: 1.5rem 0;
+      backdrop-filter: blur(4px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .warning-card i {
+      font-size: 1.8rem;
+      color: var(--badge-risk);
+      margin-top: 0.1rem;
+    }
+
+    .warning-card p {
+      font-size: 0.98rem;
+      color: #d6deec;
+      margin-bottom: 0.4rem;
+    }
+
+    .warning-card strong {
+      color: #ffb3b3;
+    }
+
+    /* --- GRID / CARDS --- */
+    .section-title {
+      font-size: 1.8rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin: 2rem 0 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .section-title i {
+      color: var(--accent);
+      font-size: 1.8rem;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .category-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 24px;
+      padding: 1.6rem 1.6rem 1.4rem;
+      transition: var(--transition);
+      box-shadow: var(--shadow-card);
+    }
+
+    .category-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-6px);
+      box-shadow: 0 24px 36px -12px var(--accent-glow), 0 0 0 1px var(--accent);
+    }
+
+    .category-card h3 {
+      font-size: 1.35rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .category-card h3 i {
+      color: var(--accent-soft);
+      font-size: 1.4rem;
+    }
+
+    .category-card p {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 1rem;
+    }
+
+    .tag {
+      background: #1e2530;
+      border-radius: 40px;
+      padding: 0.25rem 0.9rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: #b7c0d0;
+      border: 1px solid #2f3745;
+    }
+
+    .tag.risk { background: rgba(255, 94, 94, 0.15); border-color: var(--badge-risk); color: #ff9b9b; }
+    .tag.restart { background: rgba(245, 179, 66, 0.12); border-color: var(--badge-restart); color: #ffd98c; }
+
+    /* --- FEATURE LIST --- */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+      margin: 1.5rem 0 2rem;
+    }
+
+    .feature-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 1.4rem 1.5rem;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      transition: var(--transition);
+      box-shadow: var(--shadow-card);
+    }
+
+    .feature-item:hover {
+      border-color: var(--accent-soft);
+      background: var(--bg-card-hover);
+    }
+
+    .feature-item i {
+      font-size: 1.6rem;
+      color: var(--accent);
+      min-width: 2rem;
+    }
+
+    .feature-item h4 {
+      font-weight: 600;
+      font-size: 1.1rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .feature-item p {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    /* --- LANGUAGE TABLE (compact) --- */
+    .lang-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin: 1rem 0 2rem;
+    }
+
+    .lang-pill {
+      background: #1a1f2b;
+      border: 1px solid var(--border-subtle);
+      border-radius: 60px;
+      padding: 0.5rem 1.3rem;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .lang-pill span {
+      background: #2f3745;
+      border-radius: 40px;
+      padding: 0.15rem 0.7rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: 0.04em;
+    }
+
+    .lang-pill i {
+      color: var(--accent-soft);
+    }
+
+    .lang-pill:hover {
+      border-color: var(--accent);
+      background: #222938;
+    }
+
+    /* --- CODE BLOCK --- */
+    .code-block {
+      background: #0e1118;
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 1.25rem 1.6rem;
+      font-family: 'JetBrains Mono', 'Fira Code', monospace;
+      font-size: 0.9rem;
+      color: #cfd9e6;
+      overflow-x: auto;
+      margin: 1rem 0 1.5rem;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.02);
+    }
+
+    .code-block .comment { color: #6a7a8e; }
+    .code-block .cmd { color: #7ee0b3; }
+    .code-block .keyword { color: #b294ff; }
+
+    /* --- PROJECT STRUCTURE TABLE --- */
+    .file-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--bg-card);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      margin: 1.5rem 0;
+    }
+
+    .file-table th {
+      text-align: left;
+      padding: 1rem 1.5rem;
+      background: #181e28;
+      font-weight: 600;
+      color: #d0daea;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .file-table td {
+      padding: 0.9rem 1.5rem;
+      border-bottom: 1px solid #202631;
+      font-size: 0.9rem;
+    }
+
+    .file-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .file-table td:first-child {
+      font-weight: 500;
+      color: #b7c6ff;
+      font-family: monospace;
+      font-size: 0.9rem;
+    }
+
+    /* --- FOOTER / DISCLAIMER --- */
+    .footer {
+      margin-top: 2.5rem;
+      text-align: center;
+      color: #7b859b;
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .footer a {
+      color: var(--accent-soft);
+      text-decoration: none;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .footer a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    /* --- CUSTOM SCROLLBAR --- */
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #11161f;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2f3745;
+      border-radius: 20px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent);
+    }
+
+    /* --- MISC --- */
+    .pill-link {
+      color: var(--accent-soft);
+      text-decoration: none;
+      border-bottom: 1px dashed var(--accent-soft);
+    }
+    .pill-link:hover { color: var(--accent); }
+
+    .inline-code {
+      background: #1a1f2b;
+      padding: 0.2rem 0.5rem;
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 0.85rem;
+      color: #cbb7ff;
+    }
+
+    .small-note {
+      font-size: 0.8rem;
+      color: #7a849b;
+      text-align: center;
+      margin-top: 1rem;
+    }
+
+    /* responsiveness */
+    @media (max-width: 640px) {
+      body { padding: 1.5rem 1rem 3rem; }
+      .warning-card { flex-direction: column; gap: 0.8rem; }
+      .link-bar { gap: 0.5rem; }
+      .btn { padding: 0.6rem 1.2rem; font-size: 0.85rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HERO -->
+  <div class="hero">
+    <h1>FC Optimizer</h1>
+    <p class="subhead">
+      <strong>A modern, dark-themed Windows optimization tool for gamers and power users.</strong><br>
+      Faster Windows, higher FPS, lower ping, cleaner system, more privacy. All in one window.
+    </p>
+
+    <!-- BADGES -->
+    <div class="badge-row">
+      <div class="badge beta"><i class="fas fa-flask"></i> BETA</div>
+      <div class="badge win"><i class="fab fa-windows"></i> Windows 10 / 11</div>
+      <div class="badge dotnet"><i class="fab fa-microsoft"></i> .NET 8</div>
+      <div class="badge wpf"><i class="fas fa-paint-brush"></i> WPF UI</div>
+      <div class="badge lang"><i class="fas fa-globe"></i> PT | ES | FR | EN</div>
+    </div>
+
+    <!-- ACTION BUTTONS -->
+    <div class="link-bar">
+      <a class="btn btn-primary" href="https://github.com/joafine-sudo/windowsoptimizer/releases/tag/windowsoptimizer" target="_blank"><i class="fas fa-download"></i> Download</a>
+      <a class="btn" href="https://github.com/joafine-sudo/windowsoptimizer" target="_blank"><i class="fab fa-github"></i> Source Code</a>
+      <a class="btn" href="https://fc-cloud.vercel.app/" target="_blank"><i class="fas fa-globe"></i> Other Projects</a>
+      <a class="btn" href="https://discord.gg/We6xFMA8uY" target="_blank"><i class="fab fa-discord"></i> Discord</a>
+    </div>
+  </div>
+
+  <!-- WARNING BANNER -->
+  <div class="warning-card">
+    <i class="fas fa-exclamation-triangle"></i>
+    <div>
+      <p><strong>FC Optimizer is in BETA.</strong> The project is still under active development and may contain bugs or unfinished features.</p>
+      <p>Some updates and parts of the code are written with the help of <strong>artificial intelligence (AI)</strong>, so they may <strong>not always work as well as expected</strong>. Review what you apply, create a restore point, and use the app <strong>at your own risk</strong>.</p>
+    </div>
+  </div>
+
+  <!-- WHAT IT DOES / CATEGORIES -->
+  <h2 class="section-title"><i class="fas fa-bolt"></i> What does it do?</h2>
+  <p style="color: var(--text-secondary); margin-bottom: 1.5rem; font-size: 1.05rem;">
+    FC Optimizer applies a curated list of Windows tweaks with a single click. You pick the optimizations you want,
+    press <strong style="color: var(--text-primary);">Apply</strong>, and the app runs everything silently in the background.
+    No command windows, no scripts to copy and paste. Each optimization has a plain-language name and description.
+  </p>
+
+  <div class="category-grid">
+    <!-- Performance -->
+    <div class="category-card">
+      <h3><i class="fas fa-rocket"></i> Performance</h3>
+      <p>Maximum Performance power plan, Power Throttling, hibernation, Windows Search, SysMain, visual effects, startup delay, background apps, CPU priority, NTFS tuning.</p>
+      <div class="tag-list">
+        <span class="tag">power plan</span><span class="tag">sysmain</span><span class="tag">ntfs</span>
+      </div>
+    </div>
+    <!-- FPS & Games -->
+    <div class="category-card">
+      <h3><i class="fas fa-gamepad"></i> FPS &amp; Games</h3>
+      <p>Game Mode, Game DVR / Game Bar, fullscreen optimisations, windowed game optimisations, GPU scheduling, multimedia priority, system timer, mouse acceleration.</p>
+      <div class="tag-list">
+        <span class="tag">gpu</span><span class="tag">game mode</span><span class="tag">timer</span>
+      </div>
+    </div>
+    <!-- Network & Ping -->
+    <div class="category-card">
+      <h3><i class="fas fa-wifi"></i> Network &amp; Ping</h3>
+      <p>TCP/IP tuning, Nagle's algorithm, QoS bandwidth, Cloudflare DNS, flush DNS / renew IP, Winsock reset.</p>
+      <div class="tag-list">
+        <span class="tag">nagle</span><span class="tag">dns</span><span class="tag">winsock</span>
+      </div>
+    </div>
+    <!-- Cleanup -->
+    <div class="category-card">
+      <h3><i class="fas fa-broom"></i> Cleanup &amp; Maintenance</h3>
+      <p>Temp files, Prefetch, Windows Update cache, shader caches, Recycle Bin, error reports, drive optimisation, Compact OS, DISM, SFC, WinGet updates.</p>
+      <div class="tag-list">
+        <span class="tag">dism</span><span class="tag">sfc</span><span class="tag">cache</span>
+      </div>
+    </div>
+    <!-- Privacy -->
+    <div class="category-card">
+      <h3><i class="fas fa-user-shield"></i> Privacy</h3>
+      <p>Telemetry, advertising ID, suggestions and ads, activity history, error reporting.</p>
+      <div class="tag-list">
+        <span class="tag">telemetry</span><span class="tag">ads</span>
+      </div>
+    </div>
+    <!-- Advanced -->
+    <div class="category-card">
+      <h3><i class="fas fa-cogs"></i> Advanced</h3>
+      <p>Memory management, disk check, DEP and EFS <span class="tag risk" style="display: inline-block; margin-left: 6px;">RISK</span></p>
+      <div class="tag-list">
+        <span class="tag risk">risk</span><span class="tag">dep</span><span class="tag">efs</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <h2 class="section-title"><i class="fas fa-star"></i> Features</h2>
+  <div class="features-grid">
+    <div class="feature-item"><i class="fas fa-paint-roller"></i><div><h4>Fully custom dark UI</h4><p>Hand-made vector icons and a sleek modern interface.</p></div></div>
+    <div class="feature-item"><i class="fas fa-eye-slash"></i><div><h4>Silent execution</h4><p>Commands run in the background — no popups, no console windows.</p></div></div>
+    <div class="feature-item"><i class="fas fa-undo-alt"></i><div><h4>Restore point</h4><p>Optionally created automatically before applying anything.</p></div></div>
+    <div class="feature-item"><i class="fas fa-tag"></i><div><h4>Badges on every tweak</h4><p><span class="tag restart">RESTART</span> <span class="tag risk">RISK</span> — know exactly what you're applying.</p></div></div>
+    <div class="feature-item"><i class="fas fa-chart-line"></i><div><h4>Live progress &amp; log</h4><p>See every step while optimizations are applied.</p></div></div>
+    <div class="feature-item"><i class="fas fa-shield-alt"></i><div><h4>Auto admin elevation</h4><p>UAC prompt on launch — no manual right-click needed.</p></div></div>
+  </div>
+
+  <!-- LANGUAGES -->
+  <h2 class="section-title"><i class="fas fa-language"></i> 4 languages, instantly</h2>
+  <div class="lang-pills">
+    <div class="lang-pill"><i class="fas fa-check-circle" style="color: var(--success);"></i> Portuguese (Portugal) <span>PT</span></div>
+    <div class="lang-pill"><i class="fas fa-check-circle" style="color: var(--success);"></i> Spanish (Spain) <span>ES</span></div>
+    <div class="lang-pill"><i class="fas fa-check-circle" style="color: var(--success);"></i> French (France) <span>FR</span></div>
+    <div class="lang-pill"><i class="fas fa-check-circle" style="color: var(--success);"></i> English (United Kingdom) <span>EN</span></div>
+  </div>
+
+  <!-- GETTING STARTED -->
+  <h2 class="section-title"><i class="fas fa-play-circle"></i> Getting started</h2>
+  <p style="color: var(--text-secondary);">
+    <strong style="color: var(--text-primary);">Download</strong> → grab the latest release from 
+    <a href="https://github.com/joafine-sudo/windowsoptimizer/releases/tag/windowsoptimizer" class="pill-link" target="_blank">GitHub Releases</a>, run <span class="inline-code">WindowsOptimizer.exe</span> and accept the UAC prompt.
+  </p>
+  <p style="color: var(--text-secondary); margin-top: 0.5rem;">
+    ⚠️ Windows SmartScreen may show a warning because the app is not digitally signed — this is normal for small open projects. Full source is available.
+  </p>
+
+  <h3 style="margin: 1.8rem 0 0.8rem; font-weight: 600;">Build from source</h3>
+  <p style="color: var(--text-secondary);">Requirements: <strong>Windows 10/11</strong> and the <strong>.NET 8 SDK</strong>.</p>
+  <div class="code-block">
+    <span class="comment"># clone the repo &amp; build</span><br>
+    <span class="cmd">git clone https://github.com/joafine-sudo/windowsoptimizer.git</span><br>
+    <span class="cmd">cd windowsoptimizer</span><br>
+    <span class="cmd">dotnet build</span><br>
+    <span class="cmd">dotnet run</span><br><br>
+    <span class="comment"># standalone .exe</span><br>
+    <span class="keyword">dotnet publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true</span>
+  </div>
+  <p style="color: var(--text-secondary); font-size: 0.9rem;">Output: <span class="inline-code">bin/Release/net8.0-windows/win-x64/publish/</span></p>
+
+  <!-- SAFETY -->
+  <h2 class="section-title"><i class="fas fa-shield-virus"></i> Safety</h2>
+  <ul style="color: var(--text-secondary); list-style: none; padding-left: 0; display: flex; flex-direction: column; gap: 0.7rem;">
+    <li><i class="fas fa-check-circle" style="color: var(--success); margin-right: 10px;"></i> Always keep <strong>“Create a restore point before applying”</strong> enabled the first time.</li>
+    <li><i class="fas fa-check-circle" style="color: var(--success); margin-right: 10px;"></i> Read the description of every option. Anything marked <span class="tag risk" style="display: inline-block;">RISK</span> lowers Windows protections.</li>
+    <li><i class="fas fa-check-circle" style="color: var(--success); margin-right: 10px;"></i> Some tweaks only take full effect after a <strong>restart</strong>.</li>
+    <li><i class="fas fa-check-circle" style="color: var(--success); margin-right: 10px;"></i> Not every tweak exists on every Windows version, so some items may show as <strong>Partial</strong>.</li>
+    <li><i class="fas fa-check-circle" style="color: var(--success); margin-right: 10px;"></i> Results depend on your hardware. Gains are not guaranteed.</li>
+  </ul>
+
+  <!-- PROJECT STRUCTURE -->
+  <h2 class="section-title"><i class="fas fa-folder-tree"></i> Project structure</h2>
+  <table class="file-table">
+    <thead><tr><th>File</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td>App.xaml / App.xaml.cs</td><td>Loads the theme and icons, requests administrator rights</td></tr>
+      <tr><td>MainWindow.xaml / .cs</td><td>Main interface</td></tr>
+      <tr><td>DialogWindow.xaml / .cs</td><td>Custom dialogs</td></tr>
+      <tr><td>Theme.xaml</td><td>Styles (colours, buttons, switches, cards, scrollbars)</td></tr>
+      <tr><td>Icons.xaml</td><td>Vector icons</td></tr>
+      <tr><td>OptimizationItem.cs</td><td>Data model</td></tr>
+      <tr><td>OptimizationCatalog.cs</td><td><strong>List of optimizations: edit here to add or remove items</strong></td></tr>
+      <tr><td>CommandRunner.cs</td><td>Runs cmd and PowerShell commands in the background</td></tr>
+      <tr><td>Localization.cs / Strings.cs / ItemTranslations.cs</td><td>Language selector, interface texts and optimization translations</td></tr>
+    </tbody>
+  </table>
+
+  <p style="color: var(--text-secondary); margin: 0.5rem 0 0.5rem; font-weight: 500;">Adding an optimization:</p>
+  <div class="code-block">
+    <span class="comment">// In OptimizationCatalog.cs</span><br>
+    yield return I(c, <span class="cmd">"Short name"</span>,<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;<span class="cmd">"Description shown in the UI."</span>,<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;new[] { <span class="cmd">"command 1"</span>, <span class="cmd">"command 2"</span> },&nbsp;&nbsp; <span class="comment">// prefix with "ps:" for PowerShell</span><br>
+    &nbsp;&nbsp;&nbsp;&nbsp;restart: false, risky: false);<br><br>
+    <span class="comment">// Then add its translations in ItemTranslations.cs, using the English name as the key.</span>
+  </div>
+
+  <!-- CONTRIBUTING & DISCLAIMER -->
+  <h2 class="section-title"><i class="fas fa-code-branch"></i> Contributing</h2>
+  <p style="color: var(--text-secondary);">
+    Bug reports, ideas and pull requests are welcome. Since this is a beta, please open an 
+    <a href="https://github.com/joafine-sudo/windowsoptimizer/issues" class="pill-link" target="_blank">issue</a> describing your Windows version and what happened.
+    You can also join the <a href="https://discord.gg/We6xFMA8uY" class="pill-link" target="_blank">Discord</a>.
+  </p>
+
+  <h2 class="section-title"><i class="fas fa-balance-scale"></i> Disclaimer</h2>
+  <p style="color: var(--text-secondary); background: var(--bg-card); padding: 1.5rem 2rem; border-radius: 20px; border: 1px solid var(--border-subtle);">
+    FC Optimizer modifies system settings, services and the registry. It is provided <strong>“as is”</strong>, without warranty of any kind.
+    The authors are not responsible for any damage, data loss or instability caused by its use. Parts of this project are developed
+    with the assistance of AI and may contain mistakes.
+  </p>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <p style="font-size: 1rem;">
+      Made with C# and WPF · 
+      <a href="https://fc-cloud.vercel.app/" target="_blank">Website</a> · 
+      <a href="https://discord.gg/We6xFMA8uY" target="_blank">Discord</a> · 
+      <a href="https://github.com/joafine-sudo/windowsoptimizer" target="_blank">GitHub</a>
+    </p>
+    <p style="font-size: 0.75rem; color: #4f5a6e;">FC Optimizer · BETA · Use at your own risk</p>
+  </div>
+
+</div>
+</body>
+</html>
